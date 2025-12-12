@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAHOMI STORE</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen" class="login-container">
+    <div class="login-card">
+
+        <!-- LOGO DE TEXTO -->
+        <div class="login-logo">
+            <span class="logo-main">NAHOMI</span>
+            <span class="logo-sub">STORE</span>
+        </div>
+
+        <h2>Bienvenido</h2>
+        <p>Inicia sesión para entrar a la tienda</p>
+
+        <input id="user" type="text" placeholder="Usuario">
+        
+        <div class="pass-box">
+            <input id="pass" type="password" placeholder="Contraseña">
+            <i class='bx bx-show' id="togglePass"></i>
+        </div>
+
+        <label class="remember">
+            <input type="checkbox" id="rememberMe"> Recordarme
+        </label>
+
+        <button id="loginBtn">Entrar</button>
+        <p id="loginError" class="error"></p>
+
+    </div>
+</div>
+
+
+<!-- TU TIENDA -->
+<div id="tienda" style="display:none;">
+
+    <header class="site-header">
+        <h1 class="brand">NAHOMI STORE</h1>
+
+        <div class="header-right">
+
+          
+            <!-- Categorías -->
+            <nav class="top-nav" aria-label="Filtrar productos">
+                <button class="nav-btn" data-filter="all">Todo</button>
+                <button class="nav-btn" data-filter="Hombre">Hombre</button>
+                <button class="nav-btn" data-filter="Mujer">Mujer</button>
+                <button class="nav-btn" data-filter="Niños y Niñas">Niños y Niñas</button>
+                <button class="nav-btn" data-filter="Electrónica">Electrónica</button>
+                <button class="nav-btn" data-filter="Belleza">Belleza</button>
+                <button class="nav-btn" data-filter="Deportes">Deportes</button>
+                <button class="nav-btn" data-filter="Hogar">Hogar</button>
+                <button class="nav-btn" data-filter="Juguetes">Juguetes</button>
+                
+
+
+            </nav>
+
+            <!-- Buscador -->
+            <div class="search-box">
+                <input id="search" type="search" placeholder="Buscar productos…">
+            </div>
+
+            <!-- Theme toggle -->
+            <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema">🌙/☀️</button>
+
+            <!-- Carrito -->
+            <button id="cartToggle" class="cart-button" aria-controls="cartPanel" aria-expanded="false">
+                🛒 Carrito (<span id="cartCount">0</span>)
+            </button>
+
+        </div>
+    </header>
+
+    <!-- CONTENEDOR GENERAL -->
+    <main class="main-container">
+
+        <!-- CATÁLOGO -->
+        <section id="products" class="product-grid">
+
+            <!-- PRODUCTOS  -->
+
+<div class="product-card" data-category="ropa">
+    <img src="https://m.media-amazon.com/images/I/6124S+kGXpL._AC_SX522_.jpg" alt="Blusa de Mangas Cortas">
+    <h3>Blusa de Mangas Cortas</h3>
+    <p class="price">$199.00</p>
+    <button class="add-btn" data-name="Blusa de Mangas Cortas" data-price="199" data-img="https://m.media-amazon.com/images/I/6124S+kGXpL._AC_SX522_.jpg">
+        Agregar
+    </button>
+</div>
+
+<div class="product-card" data-category="Electrónica">
+    <img src="https://m.media-amazon.com/images/I/71iT7WUJaWL._AC_SY450_.jpg" alt="Laptop Gaming Victus">
+    <h3>Laptop Gaming Victus</h3>
+    <p class="price">$17,499.00</p>
+    <button class="add-btn" data-name="Laptop Gaming Victus" data-price="17499" data-img="https://m.media-amazon.com/images/I/71iT7WUJaWL._AC_SY450_.jpg">
+        Agregar
+    </button>
+</div>
+
+<div class="product-card" data-category="Electrónica">
+    <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRDnkTX_y9Cnv1foZl5twu5il-ZBYFRhvFLiI-5KiYwB0iE5d7uMNmkNhFgYkjpTvREA_9I27oBZ6wyOJ8Q-Ttg2CBj_-yR6kCYn_4YI-MbmqTE7dYLwQG1CMWrrLfrunSM49g-XA&usqp=CAc" alt="iPhone 17 Pro Max">
+    <h3>iPhone 17 Pro Max</h3>
+    <p class="price">$30,999.00</p>
+    <button class="add-btn" data-name="iPhone 17 Pro Max" data-price="30999" data-img="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRDnkTX_y9Cnv1foZl5twu5il-ZBYFRhvFLiI-5KiYwB0iE5d7uMNmkNhFgYkjpTvREA_9I27oBZ6wyOJ8Q-Ttg2CBj_-yR6kCYn_4YI-MbmqTE7dYLwQG1CMWrrLfrunSM49g-XA&usqp=CAc">
+        Agregar
+    </button>
+</div>
+
+
+
+<div class="product-card" data-category="Hombre">
+    <img src="https://ss251.liverpool.com.mx/sm/1180092667.jpg" alt="Playera cuello redondo">
+    <h3>Playera</h3>
+    <p class="price">$799.00</p>
+    <button class="add-btn" data-name="Playera cuello redondo" data-price="799" data-img="https://ss251.liverpool.com.mx/sm/1180092667.jpg">
+        Agregar
+    </button>
+</div>
+
+<div class="product-card" data-category="Hombre">
+    <img src="https://ss271.liverpool.com.mx/xl/1178951188.jpg" alt="Set playera">
+    <h3>QUARRY Set playera cuello redondo</h3>
+    <p class="price">$1298.00</p>
+    <button class="add-btn" data-name="Playera QUARRY" data-price="1298" data-img="https://ss271.liverpool.com.mx/xl/1178951188.jpg">
+        Agregar
+    </button>
+</div>
+
+<div class="product-card" data-category="Mujer">
+    <img src="https://assetscat.liverpool.com.mx/i/1187393635-blusa-manga-larga-julio-muje.jpg" alt="Blusa manga larga">
+    <h3>Blusa manga larga JULIO</h3>
+    <p class="price">$800.00</p>
+    <button class="add-btn" data-name="Blusa manga larga JULIO" data-price="800" data-img="https://assetscat.liverpool.com.mx/i/1187393635-blusa-manga-larga-julio-muje.jpg">
+        Agregar
+    </button>
+</div>
+
+<div class="product-card" data-category="Mujer">
+    <img src="https://ss545.liverpool.com.mx/xl/1187324366.jpg" alt="Chamarra impermeable">
+    <h3>Chamarra impermeable ROMAN</h3>
+    <p class="price">$999.00</p>
+    <button class="add-btn" data-name="Chamarra impermeable ROMAN" data-price="999" data-img="https://ss545.liverpool.com.mx/xl/1187324366.jpg">
+        Agregar
+    </button>
+</div>
+
+<div class="product-card" data-category="Mujer">
+    <img src="https://www.beautemx.com/cdn/shop/files/0B969A0A-9436-472F-B9C4-EE8836E6C422.jpg?v=1731538053" alt="Zapatillas tintas">
+    <h3>Zapatillas tintas</h3>
+    <p class="price">$650.00</p>
+    <button class="add-btn" data-name="Zapatillas tintas" data-price="650" data-img="https://www.beautemx.com/cdn/shop/files/0B969A0A-9436-472F-B9C4-EE8836E6C422.jpg?v=1731538053">
+        Agregar
+    </button>
+</div>
+
+<div class="product-card" data-category="Niños y Niñas">
+    <img src="https://ss473.liverpool.com.mx/xl/1184575724.jpg" alt="SNOOPY pijama niña">
+    <h3>SNOOPY Conjunto pijama niña</h3>
+    <p class="price">$999.00</p>
+    <button class="add-btn" data-name="Conjunto pijama SNOOPY" data-price="999" data-img="https://ss473.liverpool.com.mx/xl/1184575724.jpg">
+        Agregar
+    </button>
+</div>
+
+<div class="product-card" data-category="Niños y Niñas">
+    <img src="https://ss469.liverpool.com.mx/sm/1182651733.jpg" alt="POLO conjunto 2 piezas">
+    <h3>POLO Conjunto 2 piezas</h3>
+    <p class="price">$1874.00</p>
+    <button class="add-btn" data-name="POLO Conjunto 2 piezas" data-price="1874" data-img="https://ss469.liverpool.com.mx/sm/1182651733.jpg">
+        Agregar
+    </button>
+</div>
+
+<div class="product-card" data-category="Niños y Niñas">
+    <img src="https://ss444.liverpool.com.mx/xl/1175460446.jpg" alt="SPIDER-MAN chamarra">
+    <h3>SPIDER-MAN Chamarra</h3>
+    <p class="price">$1124.00</p>
+    <button class="add-btn" data-name="SPIDER-MAN Chamarra" data-price="1124" data-img="https://ss444.liverpool.com.mx/xl/1175460446.jpg">
+        Agregar
+    </button>
+</div>
+
+<div class="product-card" data-category="Belleza">
+    <img src="https://ss701.liverpool.com.mx/xl/1115007820.jpg" alt="Miss Dior">
+    <h3>DIOR Miss Dior Eau de parfum</h3>
+    <p class="price">$4800.00</p>
+    <button class="add-btn" data-name="Miss Dior Eau de parfum" data-price="4800" data-img="https://ss701.liverpool.com.mx/xl/1115007820.jpg">
+        Agregar
+    </button>
+</div>
+
+
+<!-- HOMBRE -->
+
+
+<div class="product-card" data-category="Hombre">
+    <img src="https://ss251.liverpool.com.mx/sm/1179883615.jpg" alt="Pantalón Jeans Hombre 3">
+    <h3>Pantalón Jeans Hombre 3</h3>
+    <p class="price">$1,099.00</p>
+    <button class="add-btn" data-name="Pantalón Jeans Hombre 3" data-price="1099" data-img="https://ss251.liverpool.com.mx/sm/1179883615.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Hombre">
+    <img src="https://ss205.liverpool.com.mx/sm/1180076301.jpg" alt="Sudadera Hombre 4">
+    <h3>Sudadera Hombre 4</h3>
+    <p class="price">$1,299.00</p>
+    <button class="add-btn" data-name="Sudadera Hombre 4" data-price="1299" data-img="https://ss205.liverpool.com.mx/sm/1180076301.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Hombre">
+    <img src="https://ss251.liverpool.com.mx/sm/1156931626.jpg" alt="Chaqueta Hombre 5">
+    <h3>Chaqueta Hombre 5</h3>
+    <p class="price">$1,799.00</p>
+    <button class="add-btn" data-name="Chaqueta Hombre 5" data-price="1799" data-img="https://ss251.liverpool.com.mx/sm/1156931626.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Hombre">
+    <img src="https://ss237.liverpool.com.mx/sm/1155671779.jpg" alt="Tenis Hombre 6">
+    <h3>Tenis Hombre 6</h3>
+    <p class="price">$1,299.00</p>
+    <button class="add-btn" data-name="Tenis Hombre 6" data-price="1299" data-img="https://ss237.liverpool.com.mx/sm/1155671779.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Hombre">
+    <img src="https://ss213.liverpool.com.mx/xl/1135634855.jpg" alt="Cinturón Hombre 7">
+    <h3>Cinturón Hombre 7</h3>
+    <p class="price">$399.00</p>
+    <button class="add-btn" data-name="Cinturón Hombre 7" data-price="399" data-img="https://ss213.liverpool.com.mx/xl/1135634855.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Hombre">
+    <img src="https://ss632.liverpool.com.mx/sm/1168965890.jpg" alt="Reloj Hombre 8">
+    <h3>Reloj Hombre 8</h3>
+    <p class="price">$2,999.00</p>
+    <button class="add-btn" data-name="Reloj Hombre 8" data-price="2999" data-img="https://ss632.liverpool.com.mx/sm/1168965890.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Hombre">
+    <img src="https://ss377.liverpool.com.mx/sm/1182795638.jpg" alt="Gorra Hombre 9">
+    <h3>Gorra Hombre 9</h3>
+    <p class="price">$249.00</p>
+    <button class="add-btn" data-name="Gorra Hombre 9" data-price="249" data-img="https://ss377.liverpool.com.mx/sm/1182795638.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Hombre">
+    <img src="https://ss201.liverpool.com.mx/sm/1117238144.jpg" alt="Mochila Hombre 10">
+    <h3>Mochila Hombre 10</h3>
+    <p class="price">$1,199.00</p>
+    <button class="add-btn" data-name="Mochila Hombre 10" data-price="1199" data-img="https://ss201.liverpool.com.mx/sm/1117238144.jpg">Agregar</button>
+</div>
+
+<!-- ===========================
+        M U J E R
+=========================== -->
+<div class="product-card" data-category="Mujer">
+    <img src="https://ss545.liverpool.com.mx/sm/1166508769.jpg" alt="Vestido Mujer 1">
+    <h3>Vestido Mujer 1</h3>
+    <p class="price">$1,099.00</p>
+    <button class="add-btn" data-name="Vestido Mujer 1" data-price="1099" data-img="https://ss545.liverpool.com.mx/sm/1166508769.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Mujer">
+    <img src="https://ss545.liverpool.com.mx/sm/1167487111.jpg" alt="Blusa Mujer 2">
+    <h3>Blusa Mujer 2</h3>
+    <p class="price">$699.00</p>
+    <button class="add-btn" data-name="Blusa Mujer 2" data-price="699" data-img="https://ss545.liverpool.com.mx/sm/1167487111.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Mujer">
+    <img src="https://ss540.liverpool.com.mx/sm/1182946466.jpg" alt="Falda Mujer 3">
+    <h3>Falda Mujer 3</h3>
+    <p class="price">$799.00</p>
+    <button class="add-btn" data-name="Falda Mujer 3" data-price="799" data-img="https://ss540.liverpool.com.mx/sm/1182946466.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Mujer">
+    <img src="https://ss545.liverpool.com.mx/sm/1172257069.jpg" alt="Chaqueta Mujer 5">
+    <h3>Chaqueta Mujer 5</h3>
+    <p class="price">$1,499.00</p>
+    <button class="add-btn" data-name="Chaqueta Mujer 5" data-price="1499" data-img="https://ss545.liverpool.com.mx/sm/1172257069.jpg">Agregar</button>
+</div>
+
+
+
+
+
+<!-- ===========================
+   N I Ñ O S  /  N I Ñ A S
+=========================== -->
+<div class="product-card" data-category="Niños y Niñas">
+    <img src="https://ss478.liverpool.com.mx/sm/1165585956.jpg" alt="Gorra Niño 6">
+    <h3>Gorra Niño 6</h3>
+    <p class="price">$199.00</p>
+    <button class="add-btn" data-name="Gorra Niño 6" data-price="199" data-img="https://ss478.liverpool.com.mx/sm/1165585956.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Niños y Niñas">
+    <img src="https://ss433.liverpool.com.mx/sm/1165324451.jpg" alt="Short Niño 7">
+    <h3>Short Niño 7</h3>
+    <p class="price">$299.00</p>
+    <button class="add-btn" data-name="Short Niño 7" data-price="299" data-img="https://ss433.liverpool.com.mx/sm/1165324451.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Niños y Niñas">
+    <img src="https://ss323.liverpool.com.mx/sm/1160927514.jpg" alt="Mochila Niño 8">
+    <h3>Mochila Niño 8</h3>
+    <p class="price">$399.00</p>
+    <button class="add-btn" data-name="Mochila Niño 8" data-price="399" data-img="https://ss323.liverpool.com.mx/sm/1160927514.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Niños y Niñas">
+    <img src="https://ss448.liverpool.com.mx/sm/1178386201.jpg" alt="Falda Niña 3">
+    <h3>Falda Niña 3</h3>
+    <p class="price">$299.00</p>
+    <button class="add-btn" data-name="Falda Niña 3" data-price="299" data-img="https://ss448.liverpool.com.mx/sm/1178386201.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Niños y Niñas">
+    <img src="https://ss486.liverpool.com.mx/sm/1180602860.jpg" alt="Sudadera Niña 5">
+    <h3>Sudadera Niña 5</h3>
+    <p class="price">$399.00</p>
+    <button class="add-btn" data-name="Sudadera Niña 5" data-price="399" data-img="https://ss486.liverpool.com.mx/sm/1180602860.jpg">Agregar</button>
+</div>
+
+<!-- ===========================
+      E L E C T R Ó N I C A
+=========================== -->
+
+
+<div class="product-card" data-category="Electrónica">
+    <img src="https://ss630.liverpool.com.mx/sm/1127918712.jpg" alt="Altavoz 7">
+    <h3>Altavoz 7</h3>
+    <p class="price">$1,299.00</p>
+    <button class="add-btn" data-name="Altavoz 7" data-price="1299" 
+    data-img="https://ss630.liverpool.com.mx/sm/1127918712.jpg">Agregar</button>
+</div>
+
+
+<!-- ELECTRÓNICA -->
+<div class="product-card" data-category="Electrónica">
+    <img src="https://ss632.liverpool.com.mx/xl/1169886012.jpg" alt="Smartphone">
+    <h3>Smartphone</h3>
+    <p class="price">$8,999.00</p>
+    <button class="add-btn" data-name="Smartphone" data-price="8999"
+     data-img="https://ss632.liverpool.com.mx/xl/1169886012.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Electrónica">
+    <img src="https://ss637.liverpool.com.mx/sm/1187829158.jpg" alt="Auriculares">
+    <h3>Auriculares</h3>
+    <p class="price">$1,499.00</p>
+    <button class="add-btn" data-name="Auriculares" data-price="1499" 
+    data-img="https://ss637.liverpool.com.mx/sm/1187829158.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Electrónica">
+    <img src="https://ss632.liverpool.com.mx/sm/1148752601.jpg" alt="Smartwatch">
+    <h3>Smartwatch</h3>
+    <p class="price">$2,299.00</p>
+    <button class="add-btn" data-name="Smartwatch" data-price="2299"
+     data-img="https://ss632.liverpool.com.mx/sm/1148752601.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Electrónica">
+    <img src="https://ss628.liverpool.com.mx/sm/1186387445.jpg" alt="Tablet">
+    <h3>Tablet</h3>
+    <p class="price">$6,599.00</p>
+    <button class="add-btn" data-name="Tablet" data-price="6599" 
+    data-img="https://ss628.liverpool.com.mx/sm/1186387445.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Electrónica">
+    <img src="https://ss627.liverpool.com.mx/sm/1175577013.jpg" alt="Cámara">
+    <h3>Cámara</h3>
+    <p class="price">$7,999.00</p>
+    <button class="add-btn" data-name="Cámara" data-price="7999" 
+    data-img="https://ss627.liverpool.com.mx/sm/1175577013.jpg">Agregar</button>
+</div>
+
+
+<!-- BELLEZA -->
+<div class="product-card" data-category="Belleza">
+    <img src="https://ss701.liverpool.com.mx/sm/1184685309.jpg" alt="Perfume Floral">
+    <h3>Perfume Floral</h3>
+    <p class="price">$3,200.00</p>
+    <button class="add-btn" data-name="Perfume Floral" data-price="3200" 
+    data-img="https://ss701.liverpool.com.mx/sm/1184685309.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Belleza">
+    <img src="https://ss702.liverpool.com.mx/sm/1140084219.jpg" alt="Crema Hidratante">
+    <h3>Crema Hidratante</h3>
+    <p class="price">$450.00</p>
+    <button class="add-btn" data-name="Crema Hidratante" data-price="450" 
+    data-img="https://ss702.liverpool.com.mx/sm/1140084219.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Belleza">
+    <img src="https://ss702.liverpool.com.mx/sm/1185461145.jpg" alt="Maquillaje Completo">
+    <h3>Maquillaje Completo</h3>
+    <p class="price">$780.00</p>
+    <button class="add-btn" data-name="Maquillaje Completo" data-price="780" 
+    data-img="https://ss702.liverpool.com.mx/sm/1185461145.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Belleza">
+    <img src="https://ss706.liverpool.com.mx/sm/1181373144.jpg" alt="Mascarilla Facial">
+    <h3>Mascarilla Facial</h3>
+    <p class="price">$220.00</p>
+    <button class="add-btn" data-name="Mascarilla Facial" data-price="220"
+     data-img="https://ss706.liverpool.com.mx/sm/1181373144.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Belleza">
+    <img src="https://ss704.liverpool.com.mx/sm/1139728676.jpg.jpg" alt="Sérum Antiarrugas">
+    <h3>Sérum Antiarrugas</h3>
+    <p class="price">$1,100.00</p>
+    <button class="add-btn" data-name="Sérum Antiarrugas" data-price="1100" 
+    data-img="https://ss704.liverpool.com.mx/sm/1139728676.jpg.jpg">Agregar</button>
+</div>
+
+
+
+<!-- Deportes -->
+<div class="product-card" data-category="Deportes">
+    <img src="https://ss201.liverpool.com.mx/sm/1175280169.jpg" alt="Pelota de Fútbol">
+    <h3>Pelota de Fútbol</h3>
+    <p class="price">$650.00</p>
+    <button class="add-btn" data-name="Pelota de Fútbol" data-price="650" 
+    data-img="https://ss201.liverpool.com.mx/sm/1175280169.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Deportes">
+    <img src="https://ss201.liverpool.com.mx/sm/1114571918.jpg" alt="Mancuernas 5kg">
+    <h3>Mancuernas 5kg</h3>
+    <p class="price">$1,200.00</p>
+    <button class="add-btn" data-name="Mancuernas 5kg" data-price="1200" 
+    data-img="https://ss201.liverpool.com.mx/sm/1114571918.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Deportes">
+    <img src="https://ss201.liverpool.com.mx/sm/1135467304.jpg" alt="Bicicleta de Montaña">
+    <h3>Bicicleta de Montaña</h3>
+    <p class="price">$7,500.00</p>
+    <button class="add-btn" data-name="Bicicleta de Montaña" 
+    data-price="7500" data-img="https://ss201.liverpool.com.mx/sm/1135467304.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Deportes">
+    <img src="https://ss201.liverpool.com.mx/sm/1173549012.jpg" alt="Balón de Básquetbol">
+    <h3>Balón de Básquetbol</h3>
+    <p class="price">$550.00</p>
+    <button class="add-btn" data-name="Balón de Básquetbol" data-price="550"
+     data-img="https://ss201.liverpool.com.mx/sm/1173549012.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Deportes">
+    <img src="https://ss201.liverpool.com.mx/sm/1131317090.jpg" alt="Cuerda para Saltar">
+    <h3>Cuerda para Saltar</h3>
+    <p class="price">$220.00</p>
+    <button class="add-btn" data-name="Cuerda para Saltar" 
+    data-price="220" data-img="https://ss201.liverpool.com.mx/sm/1131317090.jpg">Agregar</button>
+</div>
+
+
+
+<!-- HOGAR -->
+<div class="product-card" data-category="Hogar">
+    <img src="https://ss356.liverpool.com.mx/sm/1167917603.jpg" alt="Juego de Sábanas">
+    <h3>Juego de Sábanas</h3>
+    <p class="price">$1,200.00</p>
+    <button class="add-btn" data-name="Juego de Sábanas" data-price="1200" 
+    data-img="https://ss356.liverpool.com.mx/sm/1167917603.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Hogar">
+    <img src="https://ss625.liverpool.com.mx/sm/1184812637.jpg" alt="Cafetera Eléctrica">
+    <h3>Cafetera Eléctrica</h3>
+    <p class="price">$3,500.00</p>
+    <button class="add-btn" data-name="Cafetera Eléctrica" data-price="3500" 
+    data-img="https://ss625.liverpool.com.mx/sm/1184812637.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Hogar">
+    <img src="https://ss623.liverpool.com.mx/sm/1121130617.jpg" alt="Juego de Ollas">
+    <h3>Juego de Ollas</h3>
+    <p class="price">$2,100.00</p>
+    <button class="add-btn" data-name="Juego de Ollas" data-price="2100" 
+    data-img="https://ss623.liverpool.com.mx/sm/1121130617.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Hogar">
+    <img src="https://ss156.liverpool.com.mx/sm/1121270206.jpg" alt="Lámpara de Mesa">
+    <h3>Lámpara de Mesa</h3>
+    <p class="price">$980.00</p>
+    <button class="add-btn" data-name="Lámpara de Mesa" data-price="980" 
+    data-img="https://ss156.liverpool.com.mx/sm/1121270206.jpg">Agregar</button>
+</div>
+
+
+<div class="product-card" data-category="Hogar">
+    <img src="https://ss637.liverpool.com.mx/sm/1136761915.jpg" alt="Silla Ergonómica">
+    <h3>Silla Ergonómica</h3>
+    <p class="price">$2,900.00</p>
+    <button class="add-btn" data-name="Silla Ergonómica" data-price="2900" 
+    data-img="https://ss637.liverpool.com.mx/sm/1136761915.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Hogar">
+    <img src="https://ss351.liverpool.com.mx/xl/1150772245.jpg" alt="Juego de Toallas">
+    <h3>Juego de Toallas</h3>
+    <p class="price">$650.00</p>
+    <button class="add-btn" data-name="Juego de Toallas" data-price="650" 
+    data-img="https://ss351.liverpool.com.mx/xl/1150772245.jpg">Agregar</button>
+</div>
+
+
+
+<!-- Juguetes -->
+<div class="product-card" data-category="Juguetes">
+    <img src="https://ss424.liverpool.com.mx/sm/1117158086.jpg" alt="Rompecabezas 3D">
+    <h3>Rompecabezas 3D</h3>
+    <p class="price">$450.00</p>
+    <button class="add-btn" data-name="Rompecabezas 3D" data-price="450"
+     data-img="https://ss424.liverpool.com.mx/sm/1117158086.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Juguetes">
+    <img src="https://ss424.liverpool.com.mx/sm/1186716643.jpg" alt="Muñeca Coleccionable">
+    <h3>Muñeca Coleccionable</h3>
+    <p class="price">$1650.00</p>
+    <button class="add-btn" data-name="Muñeca Coleccionable" data-price="1650"
+     data-img="https://ss424.liverpool.com.mx/sm/1186716643.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Juguetes">
+    <img src="https://ss424.liverpool.com.mx/sm/1144830683.jpg" alt="Carrito de Control Remoto">
+    <h3>Carrito de Control Remoto</h3>
+    <p class="price">$1,200.00</p>
+    <button class="add-btn" data-name="Carrito de Control Remoto" data-price="1200" 
+    data-img="https://ss424.liverpool.com.mx/sm/1144830683.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Juguetes">
+    <img src="https://ss424.liverpool.com.mx/sm/1132670052.jpg" alt="Set de LEGO">
+    <h3>Set de LEGO</h3>
+    <p class="price">$980.00</p>
+    <button class="add-btn" data-name="Set de LEGO" data-price="980" 
+    data-img="https://ss424.liverpool.com.mx/sm/1132670052.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Juguetes">
+    <img src="https://ss201.liverpool.com.mx/sm/1137303511.jpg" alt="Pelota Inflable">
+    <h3>Pelota Inflable</h3>
+    <p class="price">$350.00</p>
+    <button class="add-btn" data-name="Pelota Inflable" data-price="350" 
+    data-img="https://ss201.liverpool.com.mx/sm/1137303511.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Juguetes">
+    <img src="https://ss424.liverpool.com.mx/sm/1165364712.jpg" alt="Dinosaurio de Juguete">
+    <h3>Dinosaurio de Juguete</h3>
+    <p class="price">$420.00</p>
+    <button class="add-btn" data-name="Dinosaurio de Juguete" data-price="420" 
+    data-img="https://ss424.liverpool.com.mx/sm/1165364712.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Juguetes">
+    <img src="https://ss424.liverpool.com.mx/sm/1154986363.jpg" alt="Pista de Carreras">
+    <h3>Pista de Carreras</h3>
+    <p class="price">$1,100.00</p>
+    <button class="add-btn" data-name="Pista de Carreras" data-price="1100" 
+    data-img="https://ss424.liverpool.com.mx/sm/1154986363.jpg">Agregar</button>
+</div>
+
+<div class="product-card" data-category="Juguetes">
+    <img src="https://ss424.liverpool.com.mx/sm/1178257966.jpg" alt="Peluches Set 5">
+    <h3>Peluches Set 5</h3>
+    <p class="price">$780.00</p>
+    <button class="add-btn" data-name="Peluches Set 5" data-price="780"
+     data-img="https://ss424.liverpool.com.mx/sm/1178257966.jpg">Agregar</button>
+</div>
+
+
+        </section>
+
+    </main>
+
+    <!-- CARRITO LATERAL -->
+    <aside id="cartPanel" class="cart-panel" aria-hidden="true" tabindex="-1">
+
+        <div class="cart-header">
+            <h2>Tu carrito</h2>
+            <!-- Botón regresar dentro del panel -->
+            <button id="backCart" class="back-btn" aria-label="Regresar">← Regresar</button>
+        </div>
+
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="cart-summary">
+            <p>Subtotal: <strong id="cartTotal">$0.00</strong></p>
+            <button id="payBtn" class="pay-btn">Pagar</button>
+        </div>
+        
+    </aside>
+
+    <!-- FOOTER -->
+    <footer>
+        Proyecto demo para clase — HTML + CSS + JS simples.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
